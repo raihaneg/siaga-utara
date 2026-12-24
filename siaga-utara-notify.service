@@ -1,0 +1,23 @@
+[Unit]
+Description=SIAGA UTARA official-source Telegram status notifier
+Wants=network-online.target siaga-utara-llm-proxy.service
+After=network-online.target siaga-utara-llm-proxy.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/root/siaga-utara
+ExecStart=/usr/bin/python3 /root/siaga-utara/notify.py
+Restart=always
+RestartSec=5
+StateDirectory=siaga-utara
+StateDirectoryMode=0750
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target
